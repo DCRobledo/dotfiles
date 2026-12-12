@@ -24,6 +24,8 @@ descomprímelo en `~/dotfiles` y ejecuta el script.
 | `git/.gitconfig` | Git con delta, rebase en pull, alias |
 | `config/` | mise (Node), Starship (prompt), Ghostty (terminal) |
 | `claude/` | Claude Code: `CLAUDE.md` global, `settings.json` (permisos), comandos (`/prototipo`, `/spec`, `/merge-ready`, `/pr`, `/actualizar-producto`), plantilla de CLAUDE.md por repo |
+| `instructions.md` | Guía del primer día: setup del portátil y rutina diaria |
+| `primeros-dias.md` | Checklist de los primeros 30 días y banco de preguntas |
 | `templates/` | Carpeta de producto (`producto-init`) y plantillas sueltas como el work log (`tpl`) |
 | `vscode/` | Ajustes y extensiones de VS Code |
 
