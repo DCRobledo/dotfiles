@@ -23,8 +23,13 @@ descomprímelo en `~/dotfiles` y ejecuta el script.
 | `zsh/.zshrc` | Shell, alias de git y pnpm |
 | `git/.gitconfig` | Git con delta, rebase en pull, alias |
 | `config/` | mise (Node), Starship (prompt), Ghostty (terminal) |
-| `claude/CLAUDE.md` | Preferencias globales para Claude Code |
+| `claude/` | Claude Code: `CLAUDE.md` global, `settings.json` (permisos), comandos `/spec` y `/pr`, plantilla de CLAUDE.md por repo |
 | `vscode/` | Ajustes y extensiones de VS Code |
+
+## Claude Code
+- **Capas**: `claude/CLAUDE.md` (global, cómo trabajo) → `CLAUDE.md` en cada repo (stack, comandos, arquitectura; parte de `claude/templates/project-CLAUDE.md`) → `CLAUDE.local.md` (notas personales, no se commitea).
+- **Lo crítico va en `settings.json`** (push, `.env`, `reset --hard`), no solo en prosa. Si la empresa usa *managed settings*, esas mandan.
+- **Mantenimiento**: si Claude repite un error dos veces, añade una regla; poda el archivo una vez al mes.
 
 ## Lo que NO va en este repo
 - Nombre y email de git → `~/.gitconfig.local`

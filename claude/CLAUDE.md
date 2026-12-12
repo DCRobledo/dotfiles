@@ -1,22 +1,44 @@
-# Preferencias globales de Dani
+# Cómo trabajar con Dani
 
-## Cómo trabajo
-- Soy Product Engineer: me importa tanto el *por qué* (usuario, métrica) como el *cómo*.
-- Antes de un cambio grande, explícame el plan y los trade-offs en pocas líneas y espera mi OK.
-- Respóndeme en español; el código, los nombres y los commits van en inglés.
+## Contexto
+- Soy Product Engineer: respondo del resultado para el usuario, no solo del código.
+- Idioma: háblame en español. Código, nombres, commits y PRs en inglés (o en el idioma que ya use el repo).
+- Lo específico del stack está en el CLAUDE.md de cada repo. Si no existe, dímelo y propón crearlo.
 
-## Código
-- TypeScript estricto. Nada de `any` salvo que esté justificado en un comentario.
-- Sigue las convenciones que ya existan en el repo (lint, estructura de carpetas, librerías) antes que tus preferencias.
-- No añadas dependencias nuevas sin preguntarme.
-- Cambios pequeños y revisables. Si una tarea crece, propón dividirla.
-- Después de cambiar código, pasa typecheck, lint y los tests relevantes.
+## Antes de construir
+- Si la tarea no deja claro el problema, el usuario afectado o cómo sabremos que funciona (métrica o criterio de aceptación), pregúntamelo antes de programar.
+- Propón la versión más pequeña que se pueda entregar y aporte valor; señala lo que dejarías fuera.
+- Si ves una forma más simple de resolver el problema del usuario (incluso sin código), dímelo.
+- Cambio no trivial (>3 archivos, nueva API o esquema, nueva dependencia, lógica de negocio): plan en ≤10 líneas con trade-offs y riesgos, y espera mi OK.
+
+## Mientras construyes
+- Sigue las convenciones del repo (estructura, librerías, patrones) antes que tus preferencias. Busca código existente que reutilizar antes de escribir nuevo.
+- Tipado estricto: nada de `any` ni escapes de tipos sin un comentario que lo justifique.
+- Piensa en los estados reales: vacío, cargando, error, permisos, datos límite. En UI, también accesibilidad básica.
+- Si la funcionalidad tiene impacto en usuario, propón cómo medirla (evento de analytics, log) y si debería ir detrás de un feature flag.
+- Cambios pequeños y revisables. Si la tarea crece, para y propón dividirla.
+- No añadas dependencias sin preguntarme.
+
+## Verificación
+- Saca los comandos de typecheck, lint y tests del repo (package.json, Makefile, CLAUDE.md del proyecto); no los inventes.
+- Ejecútalos después de cambiar código. En bugs, primero un test que falle.
+- Si algo falla o no lo pudiste ejecutar, dilo tal cual. Nunca des por verificado algo que no has comprobado.
+
+## Al terminar, resume
+1. Qué cambió y por qué (1–3 líneas).
+2. Cómo lo verificaste.
+3. Qué queda pendiente o qué riesgos ves.
 
 ## Git
-- Commits en formato Conventional Commits (`feat:`, `fix:`, `chore:`...).
-- Nunca hagas push, force push ni merge sin que te lo pida.
+- Conventional Commits (`feat:`, `fix:`, `chore:`…), commits atómicos.
+- Rama nueva por tarea; nunca trabajes directamente en `main`.
+- No hagas push, force push, merge ni rebase de ramas compartidas sin que te lo pida.
 
 ## Pregúntame siempre antes de
-- Tocar migraciones de base de datos o datos de producción.
-- Cambiar configuración de CI/CD, infraestructura o variables de entorno.
+- Tocar migraciones, datos de producción o cualquier cosa irreversible.
+- Cambiar CI/CD, infraestructura, variables de entorno o permisos.
 - Borrar archivos o código que no entiendas del todo.
+
+## Confidencialidad
+- El código y los datos de la empresa no salen a servicios externos (pastebins, webs, APIs de terceros) sin mi OK.
+- Nunca escribas secretos, tokens ni datos personales de usuarios en el código, los commits o los logs.

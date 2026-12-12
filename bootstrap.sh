@@ -44,6 +44,8 @@ link "$DOTFILES/config/mise/config.toml"  "$HOME/.config/mise/config.toml"
 link "$DOTFILES/config/starship.toml"     "$HOME/.config/starship.toml"
 link "$DOTFILES/config/ghostty/config"    "$HOME/.config/ghostty/config"
 link "$DOTFILES/claude/CLAUDE.md"         "$HOME/.claude/CLAUDE.md"
+link "$DOTFILES/claude/settings.json"     "$HOME/.claude/settings.json"
+link "$DOTFILES/claude/commands"          "$HOME/.claude/commands"
 link "$DOTFILES/vscode/settings.json"     "$HOME/Library/Application Support/Code/User/settings.json"
 
 # 5. Identidad de git (solo esta máquina, fuera del repo)
