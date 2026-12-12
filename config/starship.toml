@@ -1,0 +1,12 @@
+# ~/.config/starship.toml — prompt mínimo: carpeta, rama, estado y versión de Node
+add_newline = false
+format = "$directory$git_branch$git_status$nodejs$cmd_duration$line_break$character"
+
+[directory]
+truncation_length = 3
+
+[nodejs]
+format = "[ $version]($style) "
+
+[cmd_duration]
+min_time = 3000

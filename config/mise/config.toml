@@ -1,0 +1,7 @@
+# ~/.config/mise/config.toml
+# Versión global por defecto. Cada repo de la empresa manda con su .nvmrc / .node-version.
+[tools]
+node = "lts"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node"]

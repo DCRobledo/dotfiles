@@ -1,0 +1,44 @@
+# ~/.gitconfig — gestionado desde ~/dotfiles
+# Nombre y email NO van aquí: se guardan en ~/.gitconfig.local (lo crea bootstrap.sh)
+[include]
+  path = ~/.gitconfig.local
+
+[init]
+  defaultBranch = main
+
+[core]
+  pager = delta
+  excludesfile = ~/.gitignore_global
+  editor = code --wait
+
+[interactive]
+  diffFilter = delta --color-only
+
+[delta]
+  navigate = true
+  side-by-side = true
+  line-numbers = true
+
+[pull]
+  rebase = true
+
+[push]
+  autoSetupRemote = true
+
+[fetch]
+  prune = true
+
+[rebase]
+  autoStash = true
+
+[rerere]
+  enabled = true
+
+[merge]
+  conflictstyle = zdiff3
+
+[alias]
+  undo = reset --soft HEAD~1
+  amend = commit --amend --no-edit
+  wip = !git add -A && git commit -m "wip" --no-verify
+  recent = branch --sort=-committerdate --format='%(committerdate:relative)%09%(refname:short)'
