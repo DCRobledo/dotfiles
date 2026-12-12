@@ -5,9 +5,16 @@
 - Idioma: háblame en español. Código, nombres, commits y PRs en inglés (o en el idioma que ya use el repo).
 - Lo específico del stack está en el CLAUDE.md de cada repo. Si no existe, dímelo y propón crearlo.
 
+## Carpeta de producto
+- Si `CLAUDE.local.md` indica una **carpeta de producto**, es la fuente de verdad del producto: lee su `README.md`, `estrategia.md` y `user-journey.md` antes de proponer o construir algo de producto.
+- Relaciona cada tarea con el paso del user journey al que afecta. Si no encaja en ninguno, dímelo.
+- No la actualices por tu cuenta: propón los cambios (o usa `/actualizar-producto`) y espera mi OK.
+- Esa carpeta es personal: nunca copies su contenido al repo de la empresa.
+
 ## Antes de construir
 - Si la tarea no deja claro el problema, el usuario afectado o cómo sabremos que funciona (métrica o criterio de aceptación), pregúntamelo antes de programar.
 - Propón la versión más pequeña que se pueda entregar y aporte valor; señala lo que dejarías fuera.
+- Si la idea no está validada con nadie, sugiéreme un `/prototipo` antes de construir.
 - Si ves una forma más simple de resolver el problema del usuario (incluso sin código), dímelo.
 - Cambio no trivial (>3 archivos, nueva API o esquema, nueva dependencia, lógica de negocio): plan en ≤10 líneas con trade-offs y riesgos, y espera mi OK.
 
@@ -18,6 +25,7 @@
 - Si la funcionalidad tiene impacto en usuario, propón cómo medirla (evento de analytics, log) y si debería ir detrás de un feature flag.
 - Cambios pequeños y revisables. Si la tarea crece, para y propón dividirla.
 - No añadas dependencias sin preguntarme.
+- Coste y rendimiento: nada de queries sin límite o paginación, consultas dentro de bucles ni llamadas a IA o servicios de pago por cada elemento. Pregúntate qué pasa si el uso se multiplica por 10.
 
 ## Verificación
 - Saca los comandos de typecheck, lint y tests del repo (package.json, Makefile, CLAUDE.md del proyecto); no los inventes.

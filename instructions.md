@@ -19,6 +19,7 @@ Guía para dejar el Mac del trabajo listo con mis dotfiles. Tiempo total: **~1 h
 - [ ] 7. Abrir Ghostty y comprobar que todo funciona
 - [ ] 8. Remates manuales (VS Code, Raycast, Claude Code)
 - [ ] 9. Arrancar un proyecto de la empresa
+- [ ] 10. Crear mi carpeta de producto y mi work log
 
 ---
 
@@ -109,7 +110,7 @@ ssh -T git@github.com   # "Hi <usuario>! You've successfully authenticated"
 - [ ] **Raycast**: abrirlo y seguir el asistente. Para usarlo con Cmd+Espacio, antes desactivar el atajo de Spotlight en
   Ajustes del Sistema → Teclado → Atajos de teclado → Spotlight
 - [ ] **Claude Code**: **solo** si en el paso 2 me dieron OK, con la cuenta/licencia que indiquen y siguiendo la documentación oficial.
-  Comprobar después que lee mis preferencias: `ls ~/.claude/CLAUDE.md`
+  Comprobar después que lee mis preferencias y comandos: `ls ~/.claude/CLAUDE.md ~/.claude/commands`
 - [ ] **Figma, Loom, TablePlus, Bruno**: abrir cada una una vez e iniciar sesión cuando toque
 
 ## 9. La prueba de verdad: arrancar un proyecto
@@ -131,6 +132,30 @@ Si falla, lo normal es que falte algo propio del proyecto:
 - Una **versión concreta de Node** → `mise install` dentro de la carpeta del repo
 
 Preguntar esto el primer día es lo normal.
+
+## 10. Carpeta de producto y work log (10 min)
+
+La carpeta de producto es mi *second brain* del producto: estrategia, user journey, métricas, decisiones y features.
+Claude la lee antes de trabajar. **Es personal y local**: no se sube a GitHub ni se mete en el repo de la empresa.
+
+```bash
+producto-init ucademy                      # crea ~/code/ucademy-producto
+cd ~/code/REPO
+producto-link ~/code/ucademy-producto      # la conecta con el repo (CLAUDE.local.md, ignorado por git)
+
+mkdir -p ~/code/notas && cd ~/code/notas
+tpl work-log work-log                      # mi work log
+```
+
+- [ ] Carpeta de producto creada y enlazada
+- [ ] Work log creado
+- [ ] Rellenar poco a poco **durante la primera semana**, a medida que lo aprendo (no el primer día):
+  - `estrategia.md` → a quién sirve el producto, qué problema resuelve, métrica norte, personas clave
+  - `user-journey.md` → el recorrido del alumno de principio a fin (**lo más importante**)
+  - `metricas.md` → qué se mide y dónde
+
+> Truco: pedirle a Claude que me ayude a rellenarla a partir de lo que voy aprendiendo:
+> *"Con lo que te cuento de esta reunión, propón cambios para estrategia.md y user-journey.md"*.
 
 ---
 
@@ -185,11 +210,29 @@ code .                 # abre el proyecto en VS Code
 claude                 # Claude Code en otra pestaña (si está aprobado)
 ```
 
-**5. Empezar una tarea**
+**5. Empezar una tarea** (según su tamaño)
 
-```bash
-gcb feat/nombre-corto  # nueva rama para la tarea (git checkout -b)
-```
+| Tamaño | Flujo |
+|---|---|
+| Bug o cambio pequeño | `gcb fix/nombre` → arreglar → `/merge-ready` → `/pr` |
+| Feature | El flujo de producto completo (abajo) |
+
+**Flujo de producto para una feature:**
+
+| # | Paso | Cómo |
+|---|---|---|
+| 1 | Entender el problema | Hablar con quien lo tiene (domain expert, soporte, usuarios) |
+| 2 | Prototipo | En Claude: `/prototipo <idea>` → abrir el HTML y enseñarlo |
+| 3 | Validar | Ajustar con el feedback. Repetir 2–3 hasta que digan "sí, esto" |
+| 4 | Spec | En Claude: `/spec <idea>` → se guarda en `features/` de la carpeta de producto |
+| 5 | Construir aislado | `wt feat/nombre` → `claude` en ese worktree → `PORT=3001 pnpm dev` para probarlo |
+| 6 | Revisar | **Leer yo el diff** (el primer mes, siempre) + `/merge-ready` |
+| 7 | PR | `/pr` para la descripción → `prc` → revisión del equipo |
+| 8 | Lanzar | Checklist de lanzamiento de la feature (flag, analytics, avisar a soporte) |
+| 9 | Cerrar | `/actualizar-producto` → `wtrm feat/nombre` |
+| 10 | Medir (1–2 semanas) | Mirar la métrica y apuntar el resultado en la feature |
+
+> Empezar con **un solo worktree a la vez**. Dos como mucho cuando ya me sienta cómodo: con más, uno se pierde.
 
 **6. Pestañas del navegador fijas**
 - [ ] La app en local (`localhost:XXXX`)
@@ -244,4 +287,17 @@ g wip && gp            # si me quedo a medias: commit "wip" y push, para no perd
 | `prc` / `prv` | crear PR / ver PR en web |
 | `ll` | listar archivos con detalle y estado git |
 | `z carpeta` | saltar a una carpeta usada antes |
+| `wt rama` / `wtls` / `wtrm rama` | crear / listar / borrar worktree aislado |
+| `producto-init nombre` / `producto-link carpeta` | crear / conectar la carpeta de producto |
+| `tpl` | listar o copiar plantillas (work log) |
+
+## 🤖 Comandos de Claude Code
+
+| Comando | Cuándo |
+|---|---|
+| `/prototipo <idea>` | Antes de construir: algo que enseñar en minutos |
+| `/spec <idea>` | Idea validada → spec en `features/` |
+| `/merge-ready` | Antes de abrir la PR: calidad, coste, rendimiento y producto |
+| `/pr` | Redactar la descripción de la PR |
+| `/actualizar-producto` | Al terminar una feature o tras una decisión importante |
 | `git undo` / `git amend` / `git wip` | deshacer commit / añadir al último / guardar a medias |
